@@ -154,7 +154,9 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const phone="2347068537437";
 document.getElementById("orderFor
                         m").addEventListener("submit",async function(e){
-e.preventDefault();
+
+ e.preventDefault();
+ const whatsappWindow = window.open("about:blank", "_blank");
 const d=Object.fromEntries(new FormData(this).entries());
 const { error } = await supabaseClient.from("orders").insert([{
   customer_name: d.customer,
@@ -169,7 +171,11 @@ additional_instructions: d.notes || ""
 if(error) alert("Database save error: " + error.message);
   
 const msg="NEW JGH ORDER REQUEST\n"+Object.entries(d).map(([k,v])=>k.toUpperCase()+": "+v).join("\n");
-window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
+if (whatsappWindow) {
+  whatsappWindow.location.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+} else {
+  window.location.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+}
 });
 function trackOrder(){
 document.getElementById("result").textContent=
