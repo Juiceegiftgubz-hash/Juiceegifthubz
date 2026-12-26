@@ -145,11 +145,29 @@ footer strong{color:#e6c77b}
 <p class="small">Swift. Secure. Surprise Delivered.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const phone="2347068537437";
-document.getElementById("orderForm").addEventListener("submit",function(e){
+ const SUPABASE_URL = "https://axkypamfykemqlzlajyd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_oXodrguDubI88PrTYayCQg_nkhy17jZ";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  
+  const phone="2347068537437";
+document.getElementById("orderFor
+                        m").addEventListener("submit",async function(e){
 e.preventDefault();
 const d=Object.fromEntries(new FormData(this).entries());
+const { error } = await supabaseClient.from("orders").insert([{
+  customer_name: d.customer,
+customer_email: d.email,
+customer_whatsapp: d.phone,
+item_name: d.item,
+recipient_name: d.recipient,
+destination_country: d.country,
+delivery_address: d.address,
+additional_instructions: d.notes || ""
+}]);
+if(error) alert("Database save error: " + error.message);
+  
 const msg="NEW JGH ORDER REQUEST\n"+Object.entries(d).map(([k,v])=>k.toUpperCase()+": "+v).join("\n");
 window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
 });
