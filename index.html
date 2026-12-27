@@ -152,8 +152,7 @@ const SUPABASE_KEY = "sb_publishable_oXodrguDubI88PrTYayCQg_nkhy17jZ";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   
   const phone="2347068537437";
-document.getElementById("orderFor
-                        m").addEventListener("submit",async function(e){
+document.getElementById("orderForm").addEventListener("submit",async function(e){
 
  e.preventDefault();
  const whatsappWindow = window.open("about:blank", "_blank");
@@ -168,7 +167,11 @@ destination_country: d.country,
 delivery_address: d.address,
 additional_instructions: d.notes || ""
 }]);
-if(error) alert("Database save error: " + error.message);
+if(error) {
+  alert("DATABASE ERROR: " + error.message);
+} else {
+  alert("SUCCESS! Your order was saved to Supabase.");
+}
   
 const msg="NEW JGH ORDER REQUEST\n"+Object.entries(d).map(([k,v])=>k.toUpperCase()+": "+v).join("\n");
 if (whatsappWindow) {
