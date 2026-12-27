@@ -98,6 +98,7 @@ footer strong{color:#e6c77b}
 <p>Tell us what you want to send and where it should go.</p>
 </div>
 <form id="orderForm">
+ <p id="orderSuccess" style="color:green;font-weight:bold;"></p>
 <label>Your Full Name</label>
 <input name="customer" required placeholder="Enter your name">
 <label>Your Email</label>
@@ -170,8 +171,7 @@ additional_instructions: d.notes || ""
 if(error) {
   alert("DATABASE ERROR: " + error.message);
 } else {
-  alert("🎉 ORDER RECEIVED SUCCESSFULLY!\n\nThank you for choosing JUICEEGIFTHUBZ. Your order has been saved. Please continue to WhatsApp for confirmation.");;
-}
+  document.getElementById("orderSuccess").textContent = "🎉 ORDER RECEIVED SUCCESSFULLY! Thank you for choosing JUICEEGIFTHUBZ. Your order has been saved. Please continue to WhatsApp for confirmation.";
   
 const msg="NEW JGH ORDER REQUEST\n"+Object.entries(d).map(([k,v])=>k.toUpperCase()+": "+v).join("\n");
 if (whatsappWindow) {
