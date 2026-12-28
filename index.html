@@ -168,18 +168,27 @@ destination_country: d.country,
 delivery_address: d.address,
 additional_instructions: d.notes || ""
 }]);
-if(error) {
+if (error) {
   alert("DATABASE ERROR: " + error.message);
-} else {
-  document.getElementById("orderSuccess").textContent = "🎉 ORDER RECEIVED SUCCESSFULLY! Thank you for choosing JUICEEGIFTHUBZ. Your order has been saved. Please continue to WhatsApp for confirmation.";
-  
-const msg="NEW JGH ORDER REQUEST\n"+Object.entries(d).map(([k,v])=>k.toUpperCase()+": "+v).join("\n");
+  if (whatsappWindow) whatsappWindow.close();
+  return;
+}
+
+document.getElementById("orderSuccess").textContent =
+  "🎉 ORDER RECEIVED SUCCESSFULLY! Thank you for choosing JUICEEGIFTHUBZ. Your order has been saved. Please continue to WhatsApp for confirmation.";
+
+const msg = "NEW JGH ORDER REQUEST\n" +
+  Object.entries(d).map(([k,v]) => k.toUpperCase() + ": " + v).join("\n");
+
 if (whatsappWindow) {
-  whatsappWindow.location.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+  whatsappWindow.location.href =
+    "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
 } else {
-  window.location.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+  window.location.href =
+    "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
 }
 });
+  
 function trackOrder(){
 document.getElementById("result").textContent=
 "Tracking system is being connected. Please contact JUICEEGIFTHUBZ on WhatsApp 07068537437 with your order reference.";
