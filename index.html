@@ -182,10 +182,11 @@ const msg = "NEW JGH ORDER REQUEST\n" +
 
 if (whatsappWindow) {
   whatsappWindow.location.href =
-    whatsapp://send?phone= + phone + "?text=" + encodeURIComponent(msg);
+    "whatsapp://send?phone=" + phone + "&text=" + encodeURIComponent(msg);
 } else {
   window.location.href =
-   whatsapp://send?phone=  + phone + "?text=" + encodeURIComponent(msg);
+    "whatsapp://send?phone=" + phone + "&text=" + encodeURIComponent(msg);
+}
 }
 });
   
