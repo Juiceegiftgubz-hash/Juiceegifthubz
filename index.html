@@ -153,42 +153,53 @@ const SUPABASE_KEY = "sb_publishable_oXodrguDubI88PrTYayCQg_nkhy17jZ";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   
   const phone="2347068537437";
-document.getElementById("orderForm").addEventListener("submit",async function(e){
 
- e.preventDefault();
- const whatsappWindow = window.open("about:blank", "_blank");
-const d=Object.fromEntries(new FormData(this).entries());
-const { error } = await supabaseClient.from("orders").insert([{
-  customer_name: d.customer,
-customer_email: d.email,
-customer_whatsapp: d.phone,
-item_name: d.item,
-recipient_name: d.recipient,
-destination_country: d.country,
-delivery_address: d.address,
-additional_instructions: d.notes || ""
-}]);
-if (error) {
-  alert("DATABASE ERROR: " + error.message);
-  if (whatsappWindow) whatsappWindow.close();
-  return;
-}
+document.getElementById("orderForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-document.getElementById("orderSuccess").textContent =
-  "🎉 ORDER RECEIVED SUCCESSFULLY! Thank you for choosing JUICEEGIFTHUBZ. Your order has been saved. Please continue to WhatsApp for confirmation.";
+  const form = this;
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = "PROCESSING ORDER...";
 
-const msg = "NEW JGH ORDER REQUEST\n" +
-  Object.entries(d).map(([k,v]) => k.toUpperCase() + ": " + v).join("\n");
+  try {
+    if (!window.supabase) {
+      throw new Error("Supabase library did not load. Please refresh the page.");
+    }
 
-if (whatsappWindow) {
-  whatsappWindow.location.href =
-  "whatsapp://send?phone=" + phone + "&text=" + encodeURIComponent(msg);
-} else {
-  window.location.href =
-    "whatsapp://send?phone=" + phone + "&text=" + encodeURIComponent(msg);
-}
-}
+    const d = Object.fromEntries(new FormData(form).entries());
+
+    const { error } = await supabaseClient.from("orders").insert([{
+      customer_name: d.customer,
+      customer_email: d.email,
+      customer_whatsapp: d.phone,
+      item_name: d.item,
+      recipient_name: d.recipient,
+      destination_country: d.country,
+      delivery_address: d.address,
+      additional_instructions: d.notes || ""
+    }]);
+
+    if (error) throw error;
+
+    document.getElementById("orderSuccess").textContent =
+      "🎉 ORDER RECEIVED SUCCESSFULLY! Your order has been saved. Continue to WhatsApp for confirmation.";
+
+    const msg = "NEW JGH ORDER REQUEST\n" +
+      Object.entries(d).map(([k,v]) => k.toUpperCase() + ": " + v).join("\n");
+
+    const whatsappUrl = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+
+    window.location.href = whatsappUrl;
+
+  } catch (error) {
+    alert("ORDER ERROR: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "CONTINUE ON WHATSAPP";
+  }
 });
+
   
 function trackOrder(){
 document.getElementById("result").textContent=
